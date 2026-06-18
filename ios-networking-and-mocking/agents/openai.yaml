@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Networking and Mocking Skill"
+  short_description: "Build a network layer with mocking setup for iOS apps"
+  default_prompt: "Use $ios-networking-and-mocking when adding a new network layer to an iOS app, including a mocking setup for testing."
