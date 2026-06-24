@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS MVVM"
+  short_description: "Add a standarised MVVM implementation to iOS apps"
+  default_prompt: "Use $ios-mvvm when building ViewModels for iOS apps"
