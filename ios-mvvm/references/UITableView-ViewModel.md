@@ -24,7 +24,7 @@ struct ProfileCellModel: UITableViewCellModel {
 }
 ```
 
-Then the ViewModel will conform to `ViewModelWithTableView` if it takes no input, or `ViewModelWithTableViewWithInput`if it does. Both ways the ViewModel will create a property called `tableViewData` of type `[UITableViewSectionModel]`. Where the `load()` function will be responsible for populating the array.
+Then the ViewModel will conform to `ViewModelWithTableView` if it takes no input, or `ViewModelWithTableViewAndInput`if it does. Both ways the ViewModel will create a property called `tableViewData` of type `[UITableViewSectionModel]`. Where the `load()` function will be responsible for populating the array.
 
 ```Swift
 @MainActor

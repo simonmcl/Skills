@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Project Structure and Code Style"
+  short_description: "Use the repository pattern to fetch and cache data in iOS apps"
+  default_prompt: "Use $ios-project-structure-and-code-style to determine where to place files/folders and how to structure code in an iOS app."

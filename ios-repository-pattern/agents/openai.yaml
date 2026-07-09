@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Repository Pattern"
+  short_description: "Use the repository pattern to fetch and cache data in iOS apps"
+  default_prompt: "Use $ios-repository-pattern when required to cache remote data in iOS apps."
