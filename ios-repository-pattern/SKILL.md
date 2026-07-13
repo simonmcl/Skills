@@ -14,8 +14,27 @@ The repository pattern involves creating "stores" that are responsible for fetch
 
 - Each large main concept should have its own store where it holds onto data in memory, and requests it automatically if empty. For example: `ProfileStore` fetching and storing a users profile, `ProjectStore` fetching and storing an array of projects, `CollectionStore` fetching and storing a dictionary of items where the key is a project id (from the ProjectStore) and the value is an array of "Collection" objects.
 - Each store should be a singleton and should be responsible for fetching the data and holding it in memory, or persisting to disk if needed, or managing local persistence of files (e.g. FileStore, FileUploadStore, etc.)
-- Each store should record the last date of a successful remote refresh.
-- Each store should hold a var for a number of minutes (default to 15) that will be used to determine if the data is fresh or stale. If the data is stale, the store should fetch new data from the remote source and update its cache, before returning the cache to the caller.
+
+- When a store is responsible for managing remote data, each one should:
+  - Have a function to fetch the data from the remote source, and then cache it locally or hold it in memory.
+  - Record the last date of a successful remote refresh.
+  - Hold a var for a number of minutes (default to 15) that will be used to determine if the data is fresh or stale.
+  - Have a function to request the current cached data, ignoring the freshness check. For example: If the user starts a form or multi-screen data capture flow, it might be inappropriate to show loading screens mid flow, to populate a dropdown of already cached data. In many situations, users may expect to simply see the data already cached and visible in the app, and not expecting constant requests to the backend to update data when nothing has changed.
+  - Have a function to request data that will check the freshness and fetch from the remote source if the data is stale. For example: These could be used after the app has been in a background state for a period of time, and could be used to update the app data when the user returns.
+  - Allow the freshness check to be bypassed by the caller, with a forceRefresh parameter. For example: if a user pulls to refresh a tableView, this should likely trigger a forceRefresh
+  
+- When a store is responsible for managing temporary files, each one should:
+  - Store files in a dedicated folder in the devices documents directory.
+  - Store a JSON dictionary in the documents directory recording any user created file metadata for each file (e.g. custom file name, selected project or collection to upload too, list of people to notify or invite, etc.)
+  - Have a function to return the metadata without loading all the files, with an option to sort by oldest or latest.
+  - Have a function to remove a file.
+  - Have a function to clear the entire folder.
+
 - ViewModels should use the stores directly (if available) rather than using NetworkingService directly. ViewModels would only use NetworkingService for instances where there is no store required, like logging in, registering an account, performing an file upload, etc. The ViewModel would rely on stores for getting the users profile info, fetching a list of projects, fetching a list of collections for a project, etc.
-- Each store should have a force refresh option to allow a caller to bypass the freshness check. This would be used in situations where the app has performed an upload and we know the data has changed, or the user performs a pull to refresh action on a tableView
+- Stores should use the `@Observable` annotation and leverage the `updateProperties` function where possible. 
+- Stores should not implement Observable and custom `NotificationCenter` notifications as this will cause duplication. If a screen needs to handle multiple sources of data for example: displaying photos and videos from the system camera role, as well as failed uploads from an UploadStore, then:
+  - The ViewModel should subscribe to the UploadStore via the `@Observable` functionality.
+  - The ViewModel will update the `tableViewData` array as things change in the store.
+  - The changes to `tableViewData` will automatically trigger an `updateProperties()` call to the viewController, where it can reload the tableView
+  - The UIViewController should NOT subscribe to a notification, and then tell the ViewModel that the ViewModel's data has changed. The sole purpose of the ViewModel is to wrap up all this logic, and allow the UIViewController to solely rely on `updateProperties` to know when something has changed
 - For a full example, see the reference folder `WorkspaceStore.md`
