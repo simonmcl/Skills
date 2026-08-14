@@ -55,6 +55,34 @@ override func updateProperties() {
 - For an example, a reference can be found under the skill references folder titled `UITableView-ViewModel.md`.
 
 
+### UITableView Expanding / Collapsing Sections
+- MvvmKit includes a generic mechanism for expanding and collapsing sections, by creating and passing an instance of `UITableViewMutation` back to the controller.
+- The controller will call the `expandSection(at indexPath: IndexPath)` function on the viewModel, which will update the `tableViewData` property with the new data, and return a `UITableViewMutation` instance.
+- Because any changes to the `tableViewData` property will trigger the `updateProperties()` function, the controller must first create a property to allow the updateProperties function to skip this update. E.g. `private var isApplyingTableMutation = false`
+- When expanding/collapsing the section, the controller code would look like this:
+
+```Swift
+isApplyingTableMutation = true
+let mutation = viewModel.handleMoreTap(at: indexPath)
+tableView.apply(mutation, tableViewData: viewModel.tableViewData)
+isApplyingTableMutation = false
+```
+
+- The controllers updateProperties would look like this, ensuring only intended updates trigger a full refresh:
+
+```Swift
+override func updateProperties() {
+	super.updateProperties()
+
+	guard !isApplyingTableMutation else { return }
+
+	tableView.tableViewData = viewModel.tableViewData
+	tableView.reloadData()
+}
+```
+
+
+
 ### ViewModel do's and don'ts
 - When the ViewModel is required to fetch network data, it is a good idea to store an array of the network model inside the ViewModel alongside `tableViewData`. These network models may be needed later on when trying to query additional data based on user events.
 - Don't duplicate the `tableViewData` array structure. Do not create a variable called `rows` and store a 2D array of type `[[UITableViewCellModel]]`. All MVVM models should be stored directly inside the `tableViewData` array.
