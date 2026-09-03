@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS 26"
+  short_description: "Helpers and guidance for iOS 26 development"
+  default_prompt: "Check $ios-26 when building features for apps targetting iOS 26+"

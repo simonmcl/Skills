@@ -85,3 +85,11 @@ private nonisolated static func logRequest(_ request: URLRequest, authTokenWasAd
   // code
 }
 ```
+
+
+## Swift Packages
+
+- Never, under ANY circumstances, attempt to modify the local checkout of a Swift Package to fix a bug or add a feature.
+  - Any such changes must ALWAYS be made in the original repository or a fork of the original repository, and then a new version of the package must be released.
+  - If you encounter an issue that requires a change to a Swift Package, stop and inform the user that changes are needed and allow them to decide on the next course of action. The user may also be the author and can make the changes themselves or with your assistance, they may want to review the external package before deciding, or they may opt to abandon the feature/change entirely and take a different approach.
+  - Suggesting solutions in this situation is fine, and helpful. Deciding without user input to edit the local checkout, that is not being monitoring by Git, is never an acceptable choice.

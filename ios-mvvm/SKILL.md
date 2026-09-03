@@ -96,6 +96,7 @@ struct ArchiveProjectCellModel: UITableViewCellModel {
 }
 ```
 - When creating new ViewModels, simply default `tableViewData` to an empty array like this `var tableViewData: [UITableViewSectionModel] = []`. There is no need to fill it with empty definitions that get replaced later. `tableViewData` should only be defaulted to a non-empty array, when the data is offline/static, or implementing a loading state that requires multiple cells
+- The ViewController should avoid accessing Service classes or Stores directly (where possible). ViewModels should abstract away all of this logic. For example: A screen where a badge icon is displayed on a button in the navigation bar. The viewModel should be responsible for fetching this data, calculating the number, and exposing an optional Int/String. The viewControllers logic should then simply be `if let value` show the badge icon, else remove it.
 
 
 ### Observing Changes
