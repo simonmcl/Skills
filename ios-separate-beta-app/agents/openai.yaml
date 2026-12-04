@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Separate Beta App"
+  short_description: "Configure an xcode project to have a separate beta app that can be installed alongside the main production app"
+  default_prompt: "Use $ios-separate-beta-app when setting up a new xcode project to allow multiple versions of the app to be installed at the same time"
